@@ -105,15 +105,20 @@
   \begin{tikzpicture}[remember picture,overlay]
     \coordinate (bl) at ([yshift=-\vsp@techband]current page.north west);
     \coordinate (br) at ([yshift=-\vsp@techband]current page.north east);
-    \foreach \s in {0.6,1.3,2.2}{%
-      \fill[TechShadow,opacity=\vsp@techshadow/5] ([yshift=-\s mm]bl) rectangle (current page.north east);}
-    \fill[TechBand] (bl) rectangle (current page.north east);
-    \node[anchor=north east,inner sep=0pt] at ([xshift=-35mm]current page.north east)
-      {\includegraphics[height=\vsp@techband]{\vsp@techart{edge}}};
-    \node[anchor=east,inner sep=0pt] at ([xshift=-7.2mm,yshift=-0.5\vsp@techband]current page.north east)
-      {\includegraphics[height=7.2mm]{\VSPasset{\vsp@techname}}};
-    \fill[TechBlue,opacity=\vsp@techglow,path fading=south] (bl) rectangle ([yshift=-1.4mm]br);
-    \shade[shading=vsp@techedge] ([yshift=-0.2mm]bl) rectangle ([yshift=0.15mm]br);
+    \ifx\beamer@frametitle\@empty
+      \shade[shading=vsp@techedge] ([yshift=-0.2mm]current page.north west)
+        rectangle ([yshift=0.15mm]current page.north east);
+    \else
+      \foreach \s in {0.6,1.3,2.2}{%
+        \fill[TechShadow,opacity=\vsp@techshadow/5] ([yshift=-\s mm]bl) rectangle (current page.north east);}
+      \fill[TechBand] (bl) rectangle (current page.north east);
+      \node[anchor=north east,inner sep=0pt] at ([xshift=-35mm]current page.north east)
+        {\includegraphics[height=\vsp@techband]{\vsp@techart{edge}}};
+      \node[anchor=east,inner sep=0pt] at ([xshift=-7.2mm,yshift=-0.5\vsp@techband]current page.north east)
+        {\includegraphics[height=7.2mm]{\VSPasset{\vsp@techname}}};
+      \fill[TechBlue,opacity=\vsp@techglow,path fading=south] (bl) rectangle ([yshift=-1.4mm]br);
+      \shade[shading=vsp@techedge] ([yshift=-0.2mm]bl) rectangle ([yshift=0.15mm]br);
+    \fi
   \end{tikzpicture}}
 
 % Eyebrow (current section) above a fixed-baseline title matching tutorial/presentation;
