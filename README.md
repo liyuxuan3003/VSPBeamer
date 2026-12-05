@@ -1,6 +1,6 @@
 # VSPBeamer
 
-VSPBeamer提供了上科大主题的文档类，适用于教学课件和正式汇报。提供三个平级的文档类：`vsp-beamer`（经典版式）、`vsp-fancy-pres`（演示版式）和`vsp-fancy-tech`（电路版式）。以Git子模块方式引入，基于`beamer`和`ctex`。
+VSPBeamer提供了上科大主题的文档类，适用于教学课件和正式汇报。提供三个平级的文档类：`vsp-beamer`、`vsp-fancy-pres`和`vsp-fancy-tech`。以Git子模块方式引入，基于`beamer`和`ctex`。
 
 > VSPBeamer的上游是由Heaticy维护的一套Marp/Beamer模板，这是VSPLab的传统Slide模板
 >
@@ -17,10 +17,10 @@ VSPBeamer是LumosLaTeX计划的一部分：https://github.com/liyuxuan3003/Lumos
 
 ## 主要特点
 
-- 三套页面版式：经典（`tutorial`/`report`）、演示（`presentation`）、电路（`tech`）。
-- 经典版式提供红色和紫色两套配色，以及教程和报告两类封面。
-- 演示版式提供黑红、蓝粉、浅红三套配色。
-- 电路版式提供深色和浅色两个变体。
+- 三套页面版式：`vsp-beamer`、`vsp-fancy-pres`、`vsp-fancy-tech`。
+- `vsp-beamer`提供红色和紫色两套配色，以及教程和报告两类封面。
+- `vsp-fancy-pres`提供`blackred`、`bluepink`、`lightred`三套配色。
+- `vsp-fancy-tech`提供`dark`、`light`两个变体。
 - 提供对上海科技大学背景和校徽的支持。
 - 专属奶龙主题（？）支持。
 - 16:9页面布局，字号由1280x720画布换算得到。
@@ -31,11 +31,11 @@ VSPBeamer是LumosLaTeX计划的一部分：https://github.com/liyuxuan3003/Lumos
 
 ## 文档类
 
-| 文档类 | 版式 | 说明 |
-|--------|------|------|
-| `vsp-beamer` | 经典 | 原有版式，配色与封面通过选项切换 |
-| `vsp-fancy-pres` | 演示 | 渐变封面、带章节面包屑的标题栏、进度页脚 |
-| `vsp-fancy-tech` | 电路 | 近黑蓝或浅灰底，PCB走线标题栏，芯片插画 |
+| 文档类 | 说明 |
+|--------|------|
+| `vsp-beamer` | 原有版式，配色与封面通过选项切换 |
+| `vsp-fancy-pres` | 渐变封面、带章节面包屑的标题栏、进度页脚 |
+| `vsp-fancy-tech` | 近黑蓝或浅灰底，PCB走线标题栏，芯片插画 |
 
 `vsp-fancy-pres`与`vsp-fancy-tech`是`vsp-beamer-theme`的包装层，对应上游的`presentation`与`tutorial-tech`两组版式。
 
@@ -43,17 +43,13 @@ VSPBeamer是LumosLaTeX计划的一部分：https://github.com/liyuxuan3003/Lumos
 
 选项直接传入文档类，由对应的样式文件解析。
 
-## 文档选项
-
-选项直接传入文档类，由`vsp-beamer-theme`解析。
-
 | 选项 | 默认值 | 说明 |
 |------|--------|------|
 | `red`、`purple`、`nailong` | `red` | 配色，三者互斥，后写覆盖先写，仅`vsp-beamer` |
 | `tutorial`、`report` | `tutorial` | 封面样式，两者互斥，后写覆盖先写，仅`vsp-beamer` |
 | `shtu` | 关闭 | 上海科技大学变体开关，仅`vsp-beamer` |
-| `blackred`、`bluepink`、`lightred` | `blackred` | 演示版式配色，三者互斥，仅`vsp-fancy-pres` |
-| `dark`、`light` | `dark` | 电路版式明暗变体，两者互斥，仅`vsp-fancy-tech` |
+| `blackred`、`bluepink`、`lightred` | `blackred` | 配色，三者互斥，仅`vsp-fancy-pres` |
+| `dark`、`light` | `dark` | 明暗变体，两者互斥，仅`vsp-fancy-tech` |
 | `sectionpages`、`nosectionpages` | `sectionpages` | 自动章节页，两者互斥，后写覆盖先写，三个文档类通用 |
 
 ## 引入方式
@@ -78,7 +74,7 @@ git submodule add git@github.com:liyuxuan3003/VSPBeamer.git vsp-beamer
 \documentclass[red,tutorial,sectionpages]{vsp-beamer}
 ```
 
-或使用演示/电路版式
+或使用`vsp-fancy-pres`与`vsp-fancy-tech`
 
 ```latex
 \documentclass[bluepink]{vsp-fancy-pres}
@@ -87,16 +83,16 @@ git submodule add git@github.com:liyuxuan3003/VSPBeamer.git vsp-beamer
 
 ## 版式组件
 
-演示与电路版式提供以下附加组件，经典版式不提供。
+`vsp-fancy-pres`与`vsp-fancy-tech`提供以下附加组件，`vsp-beamer`不提供。
 
-| 命令 | 版式 | 说明 |
-|------|------|------|
-| `\VSPstat[color]{number}{caption}{detail}` | 演示、电路 | 数字卡片，`detail`可为空 |
-| `\VSPmark{text}` | 演示 | 行内浅底高亮 |
-| `\VSPchip[color]{label}` | 演示 | 小标签 |
-| `\VSPsteps{a,b,c}` | 演示 | 步骤条，接收逗号分隔列表 |
-| `\VSPmeter[color]{fraction}{left}{right}` | 演示 | 进度条，`fraction`为0到1之间的小数 |
-| `VSPcard`环境 | 电路 | 为图片等内容套圆角卡片，可选边距参数 |
+| 命令 | 文档类 | 说明 |
+|------|--------|------|
+| `\VSPstat[color]{number}{caption}{detail}` | `vsp-fancy-pres`、`vsp-fancy-tech` | 数字卡片，`detail`可为空 |
+| `\VSPmark{text}` | `vsp-fancy-pres` | 行内浅底高亮 |
+| `\VSPchip[color]{label}` | `vsp-fancy-pres` | 小标签 |
+| `\VSPsteps{a,b,c}` | `vsp-fancy-pres` | 步骤条，接收逗号分隔列表 |
+| `\VSPmeter[color]{fraction}{left}{right}` | `vsp-fancy-pres` | 进度条，`fraction`为0到1之间的小数 |
+| `VSPcard`环境 | `vsp-fancy-tech` | 为图片等内容套圆角卡片，可选边距参数 |
 
 ## 自定义命令
 
