@@ -3,7 +3,7 @@
 
 % -------------------------------- %
 % Forward options to <fancy-tech> / <vsp-beamer-theme>
-% dark/light                  -> Circuit style variant
+% dark/light                 -> Color theme
 % sectionpages/nosectionpages -> Automatic section pages
 \DeclareOption{dark}{\PassOptionsToPackage{dark}{fancy-tech}}
 \DeclareOption{light}{\PassOptionsToPackage{light}{fancy-tech}}

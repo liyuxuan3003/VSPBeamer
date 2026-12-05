@@ -3,7 +3,7 @@
 
 % -------------------------------- %
 % Forward options to <fancy-pres> / <vsp-beamer-theme>
-% blackred/bluepink/lightred  -> Presentation palette
+% blackred/bluepink/lightred -> Color theme
 % sectionpages/nosectionpages -> Automatic section pages
 \DeclareOption{blackred}{\PassOptionsToPackage{blackred}{fancy-pres}}
 \DeclareOption{bluepink}{\PassOptionsToPackage{bluepink}{fancy-pres}}
